@@ -1,6 +1,6 @@
 import { Box, Card, Grid, Text } from '@sanity/ui';
 import type { ReactNode } from 'react';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 
 export const ComboboxWrapper = styled(Grid)`
   grid-template-columns: 1fr min-content;
