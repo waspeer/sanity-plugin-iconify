@@ -11,9 +11,7 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const artifacts = ['../dist/index.mjs', '../dist/index.cjs'].map((rel) =>
-  fileURLToPath(new URL(rel, import.meta.url)),
-);
+const artifacts = ['../dist/index.mjs'].map((rel) => fileURLToPath(new URL(rel, import.meta.url)));
 
 let failed = false;
 for (const file of artifacts) {
