@@ -35,6 +35,9 @@ export const OptionsWrapper = styled(Box)`
 
       & svg {
         aspect-ratio: 1;
+        /* Iconify replaces the SVG's contents on every re-render. If that happens between
+           mousedown and mouseup, the pressed node is gone and the browser fires no click. */
+        pointer-events: none;
       }
     }
   }

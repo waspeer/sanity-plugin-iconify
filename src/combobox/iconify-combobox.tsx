@@ -91,7 +91,9 @@ export const IconifyCombobox = memo(function IconifyCombobox(props: IconifyCombo
   } = useCombobox({
     items: data ?? [],
     inputValue: term,
-    onInputValueChange({ inputValue, selectedItem }) {
+    onInputValueChange({ type, inputValue, selectedItem }) {
+      // Typing is handled synchronously by the input's own onChange below.
+      if (type === useCombobox.stateChangeTypes.InputChange) return;
       if (inputValue !== selectedItem) {
         setTerm(inputValue);
       }
@@ -139,6 +141,10 @@ export const IconifyCombobox = memo(function IconifyCombobox(props: IconifyCombo
     id: studioElementProps?.id,
     'aria-describedby': studioElementProps?.['aria-describedby'],
     onFocus: handleFocus,
+    // Downshift reports onInputValueChange from an effect, after React has already reset the
+    // controlled input to the previous term. That loses fast keystrokes and moves the caret to
+    // the end, so update the term in the change event itself.
+    onChange: (event: React.ChangeEvent<HTMLInputElement>) => setTerm(event.currentTarget.value),
   });
 
   return (

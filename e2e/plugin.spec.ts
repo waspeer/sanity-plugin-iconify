@@ -40,6 +40,38 @@ test.describe('icon field', () => {
     await selectFirstIcon(page);
   });
 
+  test('typing in the middle of the query keeps the caret in place', async ({ page }) => {
+    const searchInput = page.getByPlaceholder('Search for an icon...');
+    await searchInput.click();
+    await searchInput.pressSequentially('hme', { delay: 100 });
+    await searchInput.press('ArrowLeft');
+    await searchInput.press('ArrowLeft');
+
+    // If the caret jumps to the end after the first character, this becomes "homeu".
+    await searchInput.pressSequentially('ou', { delay: 100 });
+    await expect(searchInput).toHaveValue('houme');
+  });
+
+  test('pressing an icon right after moving onto it selects it', async ({ page }) => {
+    const searchInput = page.getByPlaceholder('Search for an icon...');
+    await searchInput.click();
+    await searchInput.pressSequentially('home', { delay: 100 });
+
+    const firstIcon = page.getByTestId('iconify-results').locator('li').first().locator('svg');
+    await expect(firstIcon).toBeVisible({ timeout: 10_000 });
+    const box = await firstIcon.boundingBox();
+    if (!box) throw new Error('The first icon has no bounding box');
+
+    // Moving onto an option highlights it and re-renders the icons. Hold the button long enough
+    // for that re-render to land between mousedown and mouseup.
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.waitForTimeout(100);
+    await page.mouse.up();
+
+    await expect(page.getByPlaceholder('Search and replace selected icon...')).toBeVisible();
+  });
+
   test('unset button clears the selected icon', async ({ page }) => {
     await selectFirstIcon(page);
     await page.getByTestId('iconify-unset').click();
