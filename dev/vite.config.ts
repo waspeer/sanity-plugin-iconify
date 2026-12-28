@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'url';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vite-plus';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 

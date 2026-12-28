@@ -35,22 +35,22 @@
   },
   "scripts": {
     "build": "run-s build:verify build:bundle build:check",
-    "build:bundle": "tsdown",
+    "build:bundle": "vp pack",
     "build:check": "node scripts/check-dist.mjs",
     "build:verify": "plugin-kit verify-package --silent",
-    "dev": "vite dev --config dev/vite.config.ts",
-    "dev:dist": "vite build --config dev/vite.config.ts && vite preview --config dev/vite.config.ts",
+    "dev": "vp dev --config dev/vite.config.ts",
+    "dev:dist": "vp build --config dev/vite.config.ts && vp preview --config dev/vite.config.ts",
     "generate-types": "node src/lib/generate-types",
     "prepublishOnly": "node scripts/check-dist.mjs",
     "release": "release-it",
-    "test": "vitest run",
+    "test": "vp test run",
     "test:e2e": "playwright test",
     "test:e2e:dist": "PLUGIN_TARGET=dist playwright test",
     "test:e2e:setup": "tsx playwright/auth-setup.ts",
     "test:e2e:ui": "playwright test --ui",
-    "test:ui": "vitest --ui",
-    "test:watch": "vitest",
-    "watch": "tsdown --watch"
+    "test:ui": "vp test --ui",
+    "test:watch": "vp test",
+    "watch": "vp pack --watch"
   },
   "dependencies": {
     "@iconify/react": "^6.0.5",
@@ -77,7 +77,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "@vitest/ui": "^5.1.2",
+    "@vitest/ui": "catalog:",
     "lefthook": "^2.3.3",
     "npm-run-all2": "^9.1.0",
     "publint": "^0.3.25",
@@ -86,12 +86,11 @@
     "react-is": "^19.3.1",
     "release-it": "^21.3.0",
     "sanity": "^7.1.0",
-    "tsdown": "^0.23.11",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
-    "vite": "^8.4.5",
-    "vite-plus": "^0.3.1",
-    "vitest": "^5.1.2"
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "react": "^19.2.2",
@@ -103,28 +102,6 @@
     "node": ">=22.12"
   },
   "packageManager": "pnpm@10.17.0",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lefthook",
-      "unrs-resolver"
-    ],
-    "overrides": {
-      "brace-expansion@<2.0.3": ">=2.0.3",
-      "minimatch@<10.2.3": ">=10.2.3",
-      "picomatch@<4.0.4": ">=4.0.4"
-    },
-    "peerDependencyRules": {
-      "allowAny": [
-        "vite",
-        "vitest"
-      ],
-      "allowedVersions": {
-        "vite": "*",
-        "vitest": "*"
-      }
-    }
-  },
   "sanityPlugin": {
     "verifyPackage": {
       "bannedFiles": false,

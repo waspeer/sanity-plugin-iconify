@@ -75,3 +75,4 @@ dev/.env.local
 
 # Claude Code
 skills-lock.json
+.vitest/

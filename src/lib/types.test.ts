@@ -1,6 +1,6 @@
 import { defineField } from 'sanity';
 import type { IntrinsicDefinitions } from 'sanity';
-import { describe, expectTypeOf, it } from 'vitest';
+import { describe, expectTypeOf, it } from 'vite-plus/test';
 import type { IconDefinition, IconValue } from './types';
 
 // These are type-level tests: they fail at compile time if types are wrong,
